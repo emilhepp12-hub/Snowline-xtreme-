@@ -1,0 +1,10 @@
+{
+  "name": "snowline-online",
+  "version": "1.0.0",
+  "description": "SNOWLINE – Online-Multiplayer (Spiel + WebSocket-Server)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED",
+  "dependencies": { "ws": "^8.18.0" }
+}
