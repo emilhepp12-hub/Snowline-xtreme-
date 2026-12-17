@@ -1,7 +1,11 @@
 {
-  "name": "snowline-online",
+  "name": "snowline-xtreme",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "build": {
+    "command": "mkdir -p public && { [ ! -f index.html ] || cp index.html public/; } && test -f public/index.html"
+  },
   "assets": { "directory": "./public", "binding": "ASSETS" },
   "durable_objects": { "bindings": [{ "name": "LOBBY", "class_name": "Lobby" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Lobby"] }]
