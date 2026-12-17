@@ -89,7 +89,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
 #equipmentChoices .chips{display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:6}
 #equipmentChoices button{position:relative;z-index:7;pointer-events:auto;touch-action:manipulation;cursor:pointer}
 
-#globeBtn{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));width:118px;height:118px;padding:0;border:0;background:none;color:#fff;pointer-events:auto;z-index:21;touch-action:manipulation;cursor:pointer;animation:gpulse 2.4s ease-in-out infinite}
+#globeBtn{position:relative;width:46px;height:46px;padding:0;border:0;background:none;pointer-events:auto;touch-action:manipulation;cursor:pointer;flex:none;animation:gpulse 2.4s ease-in-out infinite}
 @keyframes gpulse{50%{transform:scale(1.06)}}
 .gw{position:relative;width:100%;height:100%;border-radius:50%;box-shadow:0 0 28px rgba(80,170,255,.65),0 0 0 3px rgba(170,225,255,.85)}
 .gw::before{content:"";position:absolute;inset:-9%;border-radius:50%;border:2px solid rgba(150,215,255,.45)}
@@ -98,6 +98,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
 @keyframes gspin{to{transform:translateX(-50%)}}
 .gl::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.32),rgba(255,255,255,0) 40%,rgba(0,10,40,.6) 100%)}
 .gw b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;font-size:15px;font-weight:900;font-style:italic;letter-spacing:.12em;text-shadow:0 2px 8px #000,0 0 4px #000}
+#olv,#olinv{pointer-events:auto}
 #olv{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;gap:28px;padding:16px;background:rgba(4,10,26,0)}
 #olv.go{background:rgba(4,10,26,.95);transition:background .5s}
 #bigG{flex:none;width:118px;height:118px;transform:translate(calc(50vw - 90px),calc(-50vh + 90px));transition:all .9s cubic-bezier(.2,.8,.2,1)}
@@ -118,6 +119,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
 .olf{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .olf .fi{flex:1;display:flex;flex-direction:column;min-width:0}.olf small{opacity:.7;font-size:11px}
 .dot{width:12px;height:12px;border-radius:50%;background:#777;flex:none}.dot.on{background:#34f06a;box-shadow:0 0 8px #34f06a}
+#olXb{position:absolute;right:14px;top:14px;width:50px;height:50px;border-radius:50%;border:1px solid var(--bd);background:rgba(255,255,255,.16);color:#fff;font-size:22px;z-index:3;touch-action:manipulation;cursor:pointer}
 #olinv{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:60;display:none;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(14,22,44,.95);border:1px solid #34f06a;color:#fff;font-size:14px}
 #olinv button{padding:7px 12px;border-radius:9px;border:0;background:#34f06a;color:#06260f;font-weight:800}
 @media (max-aspect-ratio:1/1){#olv{flex-direction:column;justify-content:flex-start;overflow-y:auto}#olv.lob #bigG{width:24vmin;height:24vmin}}
@@ -170,8 +172,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
 <div id="joyBase"><div id="joyKnob"></div></div>
 <div id="btns"><button id="bG">GRAB</button><button id="bS">SWITCH</button><button id="bR">ROLL</button><button id="bB">BUTTER</button><button id="bT">TUCK</button><button id="bX">X-UP</button><button id="bJP">JAPAN</button><button id="bTL">TAIL</button><button id="bBO">BOOST</button><button id="bWH">WHEELIE</button><button id="bSM">SUPER<br>MAN</button><button id="bNH">NO<br>HANDER</button><button id="bJump">JUMP</button></div>
 
-<div id="menu"><button id="globeBtn" title="Online"><div class="gw"><div class="gl"><i></i></div><b>ONLINE</b></div></button>
-<div id="olv"><div class="gw" id="bigG"><div class="gl"><i></i></div><b>ONLINE</b></div><div id="olp"></div></div><div id="olinv"></div>
+<div id="menu"><div id="olv"><div class="gw" id="bigG"><div class="gl"><i></i></div><b>ONLINE</b></div><div id="olp"></div><button id="olXb" title="Schließen">✕</button></div><div id="olinv"></div>
 <div id="panel">
   <div class="logo"><svg viewBox="0 0 64 48" aria-hidden="true"><path fill="currentColor" d="M2 44L23 8l8 13 7-9 24 32H47L38 31l-6 8-9-14-11 19z"/><path fill="#19c3b1" d="M6 47h54l-3-3H8z"/></svg><b>SNOWLINE</b></div>
   <div class="sub">FREERIDE · TRICKS · SUNSET</div>
@@ -184,7 +185,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
   <div class="row"><span>Board-Design</span><select id="boardColor"><option value="#16c7b7">Arctic Teal</option><option value="#ff5b35">Sunset Orange</option><option value="#8d63ff">Neon Purple</option><option value="#f1f4fa">Whiteout</option><option value="#171c2a">Stealth Black</option><option value="#f4c542">Lemon</option></select></div>
   <div class="sub" style="letter-spacing:.02em;margin-top:4px">Snowboard-Tricks: Mute, Indy, Stalefish, Method, Nose/Tail Grab, Shifty, Butter 360 (Nose/Tail Press), Barrel Roll, Cork, Crippler, Rodeo, McTwist, Misty, 180°–1080°.</div>
 
-  <div class="sec-t">🌐 ONLINE – ZUSAMMEN FAHREN</div>
+  <div class="sec-t" style="display:flex;align-items:center;gap:10px"><span>🌐 ONLINE – ZUSAMMEN FAHREN</span><button id="globeBtn" title="Online-Lobby &amp; Freunde"><div class="gw"><div class="gl"><i></i></div></div></button></div>
   <div class="row"><span>Dein Name</span><input class="ni" id="netName" maxlength="16" placeholder="Name"></div>
   <div class="row"><span>Raum-Code</span><input class="ni" id="netRoom" maxlength="12" placeholder="SNOW"></div>
   <div class="row"><span>Server</span><input class="ni" id="netUrl" placeholder="wss://dein-server.onrender.com" style="width:210px"></div>
@@ -2752,7 +2753,7 @@ jz.addEventListener('pointerup',jEnd);jz.addEventListener('pointercancel',jEnd);
 $('help').innerHTML+='<br><b>Layout:</b> Schalter oben links (Taste L), dann ist jeder Back- und Frontflip gestreckt · Wetter: Knopf oben rechts';
 $('help').innerHTML+='<br><b>Skier:</b> Q = wechseln · R = Switch (Trick-Skier) · Langsam + Stick hoch = Abstoßen mit den Stöcken · Grab + Stick = Indy/Nose/Tail · C = Cartwheel (Luft) · V = Butter 360 (Boden) · B = Tuck Knee (Luft halten)';
 setSki(SKIS.indexOf(SKP),true);
-document.addEventListener('touchmove',e=>{if(!e.target.closest('#panel,#adm,#locker'))e.preventDefault();},{passive:false});
+document.addEventListener('touchmove',e=>{if(!e.target.closest('#panel,#adm,#locker,#olv'))e.preventDefault();},{passive:false});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 window.addEventListener('resize',resize);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='play')showMenu(true);});
@@ -3196,7 +3197,7 @@ function olRender(force){
   on('olNew',()=>olNew());on('olJ',()=>olGo($$('olC').value));on('olLv',()=>{netDisconnect();ACC.room='';olAct(true);olRender(true);});
   on('olPlay',()=>{olClose();const b=netEl('bStart');if(b)b.click();});
   on('olAdd',()=>{const n=($$('olF').value||'').trim();if(n){acctSend({t:'addf',name:n});$$('olF').value='';}});
-  on('olX',olClose);on('olGb',()=>olV.classList.toggle('gtop'));
+  {const x=$$('olX');if(x)['click','touchend'].forEach(ev=>x.addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();olClose();},{passive:false}));}on('olGb',()=>olV.classList.toggle('gtop'));
   olP.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,n=b.dataset.n;
     if(a==='acc')acctSend({t:'accf',name:n});else if(a==='dec')acctSend({t:'decf',name:n});else if(a==='rem')acctSend({t:'remf',name:n});
     else if(a==='inv')olInviteTo(n);else if(a==='join')olGo(n);});
@@ -3204,8 +3205,8 @@ function olRender(force){
 function olOpen(){olV.style.display='flex';olV.className='';void olV.offsetWidth;olV.className='go';olP.innerHTML='';
   if(ACC.tok&&!ACC.ws)acctConnect();clearTimeout(olT);olT=setTimeout(()=>{olV.className='go lob';olRender(true);},1700);}
 function olClose(){clearTimeout(olT);olV.style.display='none';olV.className='';}
-olV.addEventListener('keydown',e=>e.stopPropagation());olV.addEventListener('keyup',e=>e.stopPropagation());
-olP.addEventListener('focusout',()=>setTimeout(()=>olRender(),200));
+olV.addEventListener('keydown',e=>{if(e.key==='Escape')olClose();e.stopPropagation();});olV.addEventListener('keyup',e=>e.stopPropagation());
+['click','touchend'].forEach(ev=>netEl('olXb').addEventListener(ev,e=>{e.preventDefault();e.stopPropagation();olClose();},{passive:false}));
 netEl('globeBtn').addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();olOpen();});
 if(ACC.tok&&(NET_DEFAULT_SERVER||/^https?:$/.test(location.protocol)||netEl('netUrl').value))setTimeout(()=>acctConnect(),800);
 
