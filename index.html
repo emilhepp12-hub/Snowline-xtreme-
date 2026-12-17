@@ -103,7 +103,7 @@ h1{margin:0;font-size:30px;font-style:italic;font-weight:900;letter-spacing:.06e
 #bigG{flex:none;width:118px;height:118px;transform:translate(calc(50vw - 90px),calc(-50vh + 90px));transition:all .9s cubic-bezier(.2,.8,.2,1)}
 #olv.go #bigG{width:min(72vmin,520px);height:min(72vmin,520px);transform:none}
 #olv.go #bigG b{font-size:min(7vmin,44px)}
-#olv.lob #bigG{width:min(34vmin,300px);height:min(34vmin,300px)}
+#olv.lob #bigG{display:none}#olv.gtop{flex-direction:column;justify-content:flex-start;overflow-y:auto}#olv.lob.gtop #bigG{display:block;width:min(24vmin,200px);height:min(24vmin,200px);transform:none;transition:none}#olv.gtop #olp{max-height:none}
 #olp{display:none;width:min(460px,92vw);max-height:92vh;overflow-y:auto;padding:16px;border-radius:16px;background:rgba(14,22,44,.8);border:1px solid var(--bd);touch-action:pan-y}
 #olv.lob #olp{display:block}
 #olp *{touch-action:pan-y}
@@ -3166,7 +3166,7 @@ function olInvite(from,room){const b=netEl('olinv');b.innerHTML='🌐 <b>'+olEsc
 function olRender(force){
   if(olV.style.display==='none')return;
   const ae=document.activeElement;if(!force&&ae&&olP.contains(ae)&&ae.tagName==='INPUT')return;
-  let h='<h2>🌐 ONLINE-LOBBY</h2>';if(ACC.msg)h+='<div class="olm">'+olEsc(ACC.msg)+'</div>';
+  let h='<div class="olh"><h2 style="margin:0">🌐 ONLINE-LOBBY</h2><button id="olGb" title="Weltkugel" style="width:52px;height:52px;padding:0;border:0;background:none"><div class="gw"><div class="gl"><i></i></div></div></button></div>';if(ACC.msg)h+='<div class="olm">'+olEsc(ACC.msg)+'</div>';
   if(!ACC.name||!ACC.tok){
     h+='<div class="oll">Melde dich an oder erstelle ein Konto – Outfit, Einstellungen und Freunde werden gespeichert.</div>'
     +'<input id="olN" maxlength="16" placeholder="Name" autocomplete="username" value="'+olEsc(ACC.name)+'">'
@@ -3196,7 +3196,7 @@ function olRender(force){
   on('olNew',()=>olNew());on('olJ',()=>olGo($$('olC').value));on('olLv',()=>{netDisconnect();ACC.room='';olAct(true);olRender(true);});
   on('olPlay',()=>{olClose();const b=netEl('bStart');if(b)b.click();});
   on('olAdd',()=>{const n=($$('olF').value||'').trim();if(n){acctSend({t:'addf',name:n});$$('olF').value='';}});
-  on('olX',olClose);
+  on('olX',olClose);on('olGb',()=>olV.classList.toggle('gtop'));
   olP.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const a=b.dataset.a,n=b.dataset.n;
     if(a==='acc')acctSend({t:'accf',name:n});else if(a==='dec')acctSend({t:'decf',name:n});else if(a==='rem')acctSend({t:'remf',name:n});
     else if(a==='inv')olInviteTo(n);else if(a==='join')olGo(n);});
